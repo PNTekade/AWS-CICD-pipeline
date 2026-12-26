@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Succeed Habit Tracker - Premium Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Customizing Tailwind to include your specific color requests
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        notion: {
+                            bg: '#121212',       // Deep dark background
+                            panel: '#1E1E1E',    // Slightly lighter for panels
+                        },
+                        metal: {
+                            silver: '#C0C0C0',   // Borders and secondary text
+                            platinum: '#E5E4E2', // Primary text
+                            gold: '#FFD700'      // Accents, rewards, stars
+                        }
+                    },
+                    backgroundImage: {
+                        'rainbow-grad': 'linear-gradient(to right, #ff4b4b, #ffb732, #4ade80, #3b82f6, #a855f7)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a clean look */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #C0C0C0; border-radius: 4px; }
+
+        /* Checkbox styling */
+        input[type="checkbox"] {
+            appearance: none;
+            background-color: #121212;
+            border: 1px solid #C0C0C0;
+            border-radius: 0.25rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+        input[type="checkbox"]:checked {
+            background-color: #FFD700;
+            border-color: #FFD700;
+        }
+        input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            color: #121212;
+            font-size: 0.875rem;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="bg-notion-bg text-metal-platinum font-sans antialiased p-4 md:p-8 min-h-screen">
+
+
+    <div class="max-w-7xl mx-auto space-y-8">
+
+        <header class="border-b border-metal-silver/30 pb-4">
+            <h1 class="text-3xl font-bold tracking-tight">
+                Succeed in the Life <span class="text-metal-gold">Make it Habit</span>
+            </h1>
+            <p class="text-metal-silver text-sm mt-1"> | Progress not Perfection<span class="font-bold text-metal-gold"> Try by Heart</span></p>
+        </header>
+
+        <nav class="max-w-3xl mx-auto mb-8 flex gap-4 border-b border-metal-silver/30 pb-4">
+            <a href="/" class="text-metal-gold font text-lg border-b-2 border-metal-gold pb-1">Dashboard</a>
+            <a href="/manage" class="text-metal-silver hover:text-metal-platinum text-lg pb-1 transition-colors">Manage Habits</a>
+            <a href="/reports" class="text-metal-silver hover:text-metal-platinum text-lg pb-1 transition-colors">Reports</a>
+            <a href="/stats" class="text-metal-silver hover:text-metal-platinum text-lg pb-1 transition-colors">Overview</a>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <div class="bg-notion-panel rounded-xl border border-metal-silver/30 p-6 shadow-lg">
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2 border-b border-metal-silver/20 pb-2">
+                    <span class="text-metal-silver">☷</span> Habit List
+                </h2>
+                <ul class="space-y-3 text-sm font-medium">
+                    <li class="flex items-center gap-3"><span class="text-metal-silver">•</span> Sleep ≥8 hours <span class="text-metal-platinum">💤</span></li>
+                    <li class="flex items-center gap-3"><span class="text-metal-silver">•</span> Eat healthy, real foods <span class="text-metal-platinum">🥗</span></li>
+                    <li class="flex items-center gap-3"><span class="text-metal-silver">•</span> Social media ≤ 90min <span class="text-metal-platinum">📱</span></li>
+                    <li class="flex items-center gap-3"><span class="text-metal-silver">•</span> No alcohol <span class="text-metal-platinum">🍸</span></li>
+                    <li class="flex items-center gap-3"><span class="text-metal-silver">•</span> No caffeine <span class="text-metal-platinum">☕</span></li>
+                    <li class="flex items-center gap-3"><span class="text-metal-silver">•</span> No sugar <span class="text-metal-platinum">🍬</span></li>
+                    <li class="flex items-center gap-3"><span class="text-metal-silver">•</span> Drink 2L water <span class="text-metal-platinum">💧</span></li>
+                    <li class="flex items-center gap-3"><span class="text-metal-silver">•</span> Study ≥ 2 hours <span class="text-metal-platinum">💻</span></li>
+                </ul>
+            </div>
+
+            <div class="bg-notion-panel rounded-xl border border-metal-silver/30 p-6 col-span-1 lg:col-span-2 shadow-lg overflow-x-auto">
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2 border-b border-metal-silver/20 pb-2">
+                    <span class="text-metal-silver">📅</span> This Week
+                </h2>
+                <table class="w-full text-sm text-left whitespace-nowrap">
+                    <thead class="text-xs text-metal-silver border-b border-metal-silver/30">
+                        <tr>
+                            <th class="py-3 px-2 font-medium">Date</th>
+                            <th class="py-3 px-4 font-medium w-48">Progress Bar</th>
+                            <th class="py-3 px-2 font-medium text-center">💤</th>
+                            <th class="py-3 px-2 font-medium text-center">🥗</th>
+                            <th class="py-3 px-2 font-medium text-center">📱</th>
+                            <th class="py-3 px-2 font-medium text-center">💧</th>
+                            <th class="py-3 px-2 font-medium text-center">💻</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-metal-silver/10" id="weekly-logs">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+<!--        <div class="bg-notion-panel rounded-xl border border-metal-silver/30 p-6 shadow-lg">-->
+<!--            <h2 class="text-lg font-semibold mb-6 flex items-center gap-2 border-b border-metal-silver/20 pb-2">-->
+<!--                <span class="text-metal-silver">🗓️</span> Monthly Overview-->
+<!--            </h2>-->
+<!--            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4" id="monthly-gallery">-->
+<!--                </div>-->
+<!--        </div>-->
+
+        <div class="bg-notion-panel rounded-xl border border-metal-silver/30 p-6 shadow-lg">
+            <h2 class="text-lg font-semibold mb-2 flex items-center gap-2">
+                <span class="text-metal-gold">🏆</span> My Wins
+            </h2>
+            <p class="text-metal-silver text-xs mb-4 border-l-2 border-metal-gold pl-2">| To Consider it as a Day you should at least do more than 75% of the habits</p>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-metal-silver border-b border-metal-silver/30">
+                        <tr>
+                            <th class="py-3 px-4 font-medium">The Streak</th>
+                            <th class="py-3 px-4 font-medium">The Reward</th>
+                            <th class="py-3 px-4 font-medium">Date</th>
+                            <th class="py-3 px-4 font-medium">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-metal-silver/10">
+                        <tr class="hover:bg-notion-bg transition-colors">
+                            <td class="py-4 px-4 flex items-center gap-2 text-metal-gold font-bold"><span>🔥</span> 30 Days</td>
+                            <td class="py-4 px-4 text-metal-platinum">Fancy Dinner Out</td>
+                            <td class="py-4 px-4 text-metal-silver">May 20, 2026</td>
+                            <td class="py-4 px-4 text-metal-silver italic">Nailed the hydration goal!</td>
+                        </tr>
+                        <tr class="hover:bg-notion-bg transition-colors">
+                            <td class="py-4 px-4 flex items-center gap-2 text-metal-gold font-bold"><span>🔥</span> 50 Days</td>
+                            <td class="py-4 px-4 text-metal-platinum">New Tech Gadget</td>
+                            <td class="py-4 px-4 text-metal-silver">--</td>
+                            <td class="py-4 px-4 text-metal-silver"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate Weekly Rows
+        const weeklyLogs = document.getElementById('weekly-logs');
+        const startDate = new Date('2026-05-17');
+
+        for (let i = 0; i < 7; i++) {
+            const currentDate = new Date(startDate);
+            currentDate.setDate(startDate.getDate() + i);
+            const dateString = currentDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+            // Simulate random progress for the demo
+            const progress = Math.floor(Math.random() * 100);
+
+            const row = document.createElement('tr');
+            row.className = 'hover:bg-[#252525] transition-colors';
+            row.innerHTML = `
+                <td class="py-3 px-2 text-metal-platinum">${dateString}</td>
+                <td class="py-3 px-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-full h-3 bg-notion-bg rounded-full overflow-hidden border border-metal-silver/20">
+                            <div class="h-full bg-rainbow-grad transition-all duration-500" style="width: ${progress}%"></div>
+                        </div>
+                        <span class="text-xs text-metal-silver w-8">${progress}%</span>
+                    </div>
+                </td>
+                <td class="py-3 px-2 text-center"><input type="checkbox" ${Math.random() > 0.5 ? 'checked' : ''}></td>
+                <td class="py-3 px-2 text-center"><input type="checkbox" ${Math.random() > 0.5 ? 'checked' : ''}></td>
+                <td class="py-3 px-2 text-center"><input type="checkbox" ${Math.random() > 0.5 ? 'checked' : ''}></td>
+                <td class="py-3 px-2 text-center"><input type="checkbox" ${Math.random() > 0.5 ? 'checked' : ''}></td>
+                <td class="py-3 px-2 text-center"><input type="checkbox" ${Math.random() > 0.5 ? 'checked' : ''}></td>
+            `;
+            weeklyLogs.appendChild(row);
+        }
+
+        // Generate Monthly Cards
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const monthlyGallery = document.getElementById('monthly-gallery');
+
+        months.forEach((month, index) => {
+            // Simulate past months having high progress, future months 0%
+            const progress = index < 4 ? Math.floor(Math.random() * 30 + 70) : (index === 4 ? 45 : 0);
+
+            const card = document.createElement('div');
+            card.className = 'bg-metal-platinum text-notion-bg rounded-lg overflow-hidden flex flex-col shadow-md hover:scale-105 transition-transform cursor-pointer border-2 border-transparent hover:border-metal-gold';
+
+            card.innerHTML = `
+                <div class="flex-1 flex items-center justify-center p-6 bg-white font-mono text-xl tracking-widest uppercase font-bold text-black">
+                    ${month}
+                </div>
+                <div class="bg-notion-panel border-t border-metal-silver/30 p-3">
+                    <div class="flex justify-between items-center text-xs text-metal-silver mb-2">
+                        <span class="flex items-center gap-1">📅 ${month}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-full h-2 bg-notion-bg rounded-full overflow-hidden">
+                            <div class="h-full ${progress > 0 ? 'bg-metal-gold' : 'bg-transparent'} transition-all duration-500" style="width: ${progress}%"></div>
+                        </div>
+                        <span class="text-xs font-bold text-metal-platinum">${progress}%</span>
+                    </div>
+                </div>
+            `;
+            monthlyGallery.appendChild(card);
+        });
+    </script>
+</body>
+</html>
